@@ -1,0 +1,447 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #e6e6e6;
+  overflow-x: hidden;
+
+  /* Background: image + gradient overlay */
+  background: 
+    linear-gradient(135deg, rgba(13, 27, 42, 0.7), rgba(27, 38, 59, 0.7), rgba(15, 52, 96, 0.7)),
+    url('collage1.jpg') no-repeat center center fixed;
+  background-size: cover; /* ensures the image covers the whole screen */
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 12px rgba(0,198,255,0.5);
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #e31515, #ee5a24);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 15px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px #ff6b6b;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #aaa;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Container */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 60px; /* added horizontal space */
+}
+
+/* Dashboard Layout */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr; /* makes it wider overall */
+  gap: 40px;
+  width: 95%; /* use almost full width */
+  max-width: 1400px; /* allow more space for both sections */
+  margin: 0 auto;
+  align-items: flex-start;
+  justify-content: space-between; /* ensures left and right placement */
+}
+
+/* Cards */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(0, 198, 255, 0.3);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  padding: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(0, 114, 255, 0.5);
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #00c6ff;
+  text-shadow: 0 0 20px rgba(0,198,255,0.4);
+  border-bottom: 1px solid rgba(0, 198, 255, 0.3);
+  padding-bottom: 10px;
+}
+
+/* Profile Card */
+.profile-card {
+  height: fit-content;
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-field label {
+  font-weight: bold;
+  color: #00c6ff;
+  margin-bottom: 5px;
+}
+
+.profile-field span {
+  color: #e6e6e6;
+}
+
+/* Academic Card */
+.academic-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  color: #aaa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+  color: #00c6ff;
+  border-bottom: 2px solid #00c6ff;
+}
+
+.tab-btn:hover {
+  color: #00c6ff;
+}
+
+.tab-content {
+  display: none;
+  flex: 1;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-content h3 {
+  margin-bottom: 15px;
+  color: #00c6ff;
+}
+
+/* Marks and Attendance Containers */
+.marks-container, .attendance-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mark-item, .attendance-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: rgba(0, 198, 255, 0.08);
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.mark-item:hover, .attendance-item:hover {
+  background: rgba(0, 114, 255, 0.15);
+  border-color: #00c6ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+}
+
+.subject-name {
+  font-weight: bold;
+}
+
+.mark-value, .attendance-value {
+  color: #00c6ff;
+  font-weight: bold;
+}
+
+/* Forms container (for login/signup) */
+.forms-container {
+  position: relative;
+  width: 500px;
+  max-width: 90%;
+  min-height: 560px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(0, 198, 255, 0.3);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  overflow: hidden;
+  padding: 50px 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forms-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(0, 114, 255, 0.5);
+}
+
+/* Form panels */
+.form-panel {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 95%;
+  padding: 40px 34px 60px 34px;
+  transition: all 0.6s ease-in-out;
+  opacity: 0;
+  transform: scale(0.98);
+  overflow-y: auto;
+}
+
+.form-panel.active {
+  transform: scale(1);
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #00c6ff;
+  text-shadow: 0 0 20px rgba(0,198,255,0.4);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+input {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border: 1px solid #00c6ff;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 15px rgba(0,198,255,0.4);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+/* Button */
+.btn {
+  margin-top: 12px;
+  background: linear-gradient(145deg, #0072ff, #00c6ff);
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 22px rgba(0, 198, 255, 0.35);
+}
+.btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(145deg, #00c6ff, #0072ff);
+  box-shadow: 0 12px 30px rgba(0, 198, 255, 0.6);
+}
+
+/* Switch text */
+.switch-text {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+.switch-text a {
+  color: #00c6ff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* Subjects checkboxes */
+#subjectsCheckboxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+.subject-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  background: rgba(0, 198, 255, 0.08);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.subject-item:hover {
+  background: rgba(0, 114, 255, 0.15);
+  border-color: #00c6ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+}
+
+.subject-item input[type="checkbox"] {
+  accent-color: #00c6ff;
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+}
+/* Add these new styles to your existing styles.css */
+
+/* Attendance status colors */
+.attendance-item.good-attendance {
+    background: rgba(40, 167, 69, 0.15);
+    border-left: 4px solid #28a745;
+}
+
+.attendance-item.average-attendance {
+    background: rgba(255, 193, 7, 0.15);
+    border-left: 4px solid #ffc107;
+}
+
+.attendance-item.poor-attendance {
+    background: rgba(220, 53, 69, 0.15);
+    border-left: 4px solid #dc3545;
+}
+
+.attendance-item.overall-attendance {
+    background: rgba(0, 123, 255, 0.15);
+    border-left: 4px solid #007bff;
+    margin-top: 15px;
+    font-size: 1.1em;
+}
+
+/* Average mark styling */
+.mark-item.average-mark {
+    background: rgba(0, 123, 255, 0.15);
+    border-left: 4px solid #007bff;
+    margin-top: 15px;
+    font-size: 1.1em;
+}
+
+/* Refresh button */
+.refresh-btn {
+    background: linear-gradient(145deg, #28a745, #20c997) !important;
+    width: 100%;
+}
+
+.refresh-btn:hover {
+    background: linear-gradient(145deg, #20c997, #28a745) !important;
+}
+
+/* No data message styling */
+.marks-container p, .attendance-container p {
+    text-align: center;
+    color: #aaa;
+    font-style: italic;
+    padding: 20px;
+}

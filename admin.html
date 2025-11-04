@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Panel - Student Management</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>ADMIN PANEL</h1>
+    <button id="logout" class="btn logout-btn">Logout</button>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Students Section -->
+    <section class="card">
+      <h2>Registered Students</h2>
+      <div id="studentsList" class="students-list">
+        <!-- Filled by script -->
+      </div>
+      <p class="muted">
+        Guide: Click "Edit" to Update Course/Electives, "Marks" to assign marks, "Attendance" to record attendance, and "Delete" to remove a student.
+      </p>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Student Electives</h2>
+      <div id="electivesContainer"></div>
+      <button id="saveElectives" class="btn">Save Electives</button>
+    </div>
+  </div>
+
+  <!-- Marks Modal -->
+  <div id="marksModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Assign Marks</h2>
+      <div id="marksFormContainer"></div>
+      <button id="saveMarks" class="btn">Save Marks</button>
+    </div>
+  </div>
+
+  <!-- Attendance Modal -->
+  <div id="attendanceModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Record Attendance</h2>
+      <div id="attendanceFormContainer"></div>
+      <button id="saveAttendance" class="btn">Save Attendance</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    ©2025 welcome to Admin Page
+  </footer>
+
+  <!-- JS -->
+  <script src="admin.js"></script>
+</body>
+</html>

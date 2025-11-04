@@ -1,0 +1,357 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    border-radius: 10px;
+}
+
+/* ===== Header ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #1f4068, #1b1b2f);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #4e54c8;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+header .btn {
+    background: linear-gradient(135deg, #e31515, #ee5a24);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 15px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    transition: 0.3s;
+    margin-left: auto;
+}
+
+header .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px #ff6b6b;
+}
+
+/* ===== Container ===== */
+.container {
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #1f4068;
+    border-bottom: 2px solid #4e54c8;
+    padding-bottom: 10px;
+}
+
+/* ===== Students Table ===== */
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.students-table thead {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: #fff;
+    text-align: left;
+    font-weight: bold;
+}
+
+.students-table th,
+.students-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.students-table tbody tr {
+    transition: background 0.3s;
+}
+
+.students-table tbody tr:hover {
+    background: rgba(143, 148, 251, 0.1);
+}
+
+/* ===== Action Buttons ===== */
+.btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-right: 5px;
+}
+
+.btn.edit {
+    background: linear-gradient(135deg, #1f0bb5, #2022b1);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,184,148,0.3);
+}
+
+.btn.marks {
+    background: linear-gradient(135deg, #0b8b2c, #0db33c);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+}
+
+.btn.attendance {
+    background: linear-gradient(135deg, #b58a0b, #e6b10e);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.3);
+}
+
+.btn.delete {
+    background: linear-gradient(135deg, #981616, #d00c0c);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(232,67,147,0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* ===== Muted Text ===== */
+.muted {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 10px;
+    display: block;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    background: #e9ecef;
+    border-top: 1px solid #dee2e6;
+    color: #6c757d;
+    margin-top: 40px;
+}
+
+/* ===== Modal Styles ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 50%;
+    max-width: 600px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    color: #1f4068;
+}
+
+/* Form elements in modals */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #495057;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.elective-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.elective-item input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.subject-marks, .subject-attendance {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.subject-name {
+    font-weight: bold;
+    flex: 1;
+}
+
+.subject-input {
+    width: 100px;
+    padding: 5px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .modal-content {
+        width: 90%;
+    }
+    
+    .students-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Add these styles to your existing admin.css */
+
+/* Status indicators in table */
+.students-table td span {
+    font-weight: bold;
+}
+
+/* Modal improvements */
+.modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.subject-marks, .subject-attendance {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #4e54c8;
+}
+
+.subject-name {
+    font-weight: bold;
+    flex: 1;
+}
+
+.subject-input {
+    width: 120px;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Form group styling in modals */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.elective-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.elective-item input[type="checkbox"] {
+    width: auto;
+    margin-right: 12px;
+    transform: scale(1.2);
+}
+
+.elective-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+}

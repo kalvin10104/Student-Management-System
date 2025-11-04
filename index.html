@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Enrollment & Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>Student Management System</header>
+
+  <main class="container">
+    <div class="forms-container" id="formsContainer">
+
+      <!-- Signup Panel -->
+      <div class="form-panel signup-panel active">
+        <h2 class="title">Enroll / Sign Up</h2>
+        <form id="signupForm" class="form">
+          <label>Name <input type="text" id="name" required></label>
+          <label>Email <input type="email" id="email" placeholder="example123@gmail.com" required></label>
+          <label>Password <input type="password" id="password" minlength="4" required></label>
+          <label>Course <input type="text" id="course" placeholder="Your course (eg. MCA)" required></label>
+          
+          <label>Choose Elective Subjects (1-5)</label>
+          <div class="subjects-grid" id="subjectsCheckboxes"></div>
+
+          <button type="submit" class="btn">Enroll Student</button>
+        </form>
+        <div class="switch-text">
+          Already have an account? <a id="switchToLogin">Login</a>
+        </div>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="form-panel login-panel">
+        <h2 class="title">Login</h2>
+        <form id="loginForm" class="form">
+          <label>Email <input type="email" id="loginEmail" placeholder="example123@gmail.com" required></label>
+          <label>Password <input type="password" id="loginPassword" required></label>
+          <button type="submit" class="btn">Login</button>
+        </form>
+        <p class="muted">Admin: <strong>admin@admin.com</strong> / <strong>admin123</strong></p>
+        <div class="switch-text">
+          New here? <a id="switchToSignup">Sign Up</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">© Student Management System</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

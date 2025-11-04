@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Welcome to Your Dashboard</h1>
+    <button id="logout" class="btn logout-btn">Logout</button>
+  </header>
+  <main class="container">
+    <div class="dashboard-layout">
+      <!-- Student Profile Section -->
+      <section class="card profile-card">
+        <h2>Student Profile</h2>
+        <div id="studentProfile" class="profile-content">
+          <!-- Filled by script -->
+        </div>
+      </section>
+      
+      <!-- Academic Information Section -->
+      <section class="card academic-card">
+        <h2>Academic Information</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="marks">Marks</button>
+          <button class="tab-btn" data-tab="attendance">Attendance</button>
+        </div>
+        
+        <div id="marksTab" class="tab-content active">
+          <h3>Subject Marks</h3>
+          <div id="marksContainer" class="marks-container">
+            <!-- Filled by script -->
+          </div>
+        </div>
+        
+        <div id="attendanceTab" class="tab-content">
+          <h3>Attendance Record</h3>
+          <div id="attendanceContainer" class="attendance-container">
+            <!-- Filled by script -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">© Student Dashboard</footer>
+  <script src="dashboard.js"></script>
+</body>
+</html>

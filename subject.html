@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Subject</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><h1>Subject Material</h1></header>
+<main class="container">
+  <section class="card" id="subjectCard" style="width:900px">
+  </section>
+</main>
+<footer class="footer">© Student Management System</footer>
+<script>
+function qs(s){return document.querySelector(s)}
+function params(){return new URLSearchParams(location.search)}
+const SUBJECT_CONTENT = {
+  "DAA":"Data Analysis & Algorithms: This subject covers algorithm design, complexity, Dijkstra, trees, graphs, dynamic programming.",
+  "C":"C programming fundamentals: syntax, pointers, arrays, structures, file I/O.",
+  "C++":"C++ advanced: OOP, STL, templates, memory management.",
+  "Java":"Java basics to advanced: OOP, collections, multithreading, JDBC.",
+  "Python":"Python programming: syntax, data structures, modules, OOP, scripting.",
+  "React":"React: components, hooks, routing, state management.",
+  "NodeJS":"Node.js: event loop, express, APIs, file system.",
+  "MongoDB":"MongoDB: documents, queries, aggregation, indexing.",
+  "Express":"Express.js: routing, middleware, REST APIs.",
+  "HTML":"HTML basics and semantic tags.",
+  "CSS":"CSS: layout, Flexbox, Grid, responsive design.",
+  "JavaScript":"JS: DOM, async, closures, ES6+."
+};
+document.addEventListener('DOMContentLoaded', ()=>{
+  const sub = params().get('sub') || 'Unknown';
+  const card = qs('#subjectCard');
+  card.innerHTML = `<h2>${sub}</h2><p class="muted">${SUBJECT_CONTENT[sub] || 'No content available yet.'}</p><hr><p>External resources:</p><ul><li><a href="#" onclick="return false">Official docs / tutorials</a></li></ul>`;
+});
+</script>
+</body></html>
